@@ -330,34 +330,42 @@ body[data-page]:not([data-page="home"]) main{padding-top:var(--nav)}
 .pc__ph{position:relative;aspect-ratio:4/5;display:grid;place-items:center;padding:12%;background:radial-gradient(ellipse at 50% 42%,#1d1d1d 0,#0a0a0a 68%);overflow:hidden}
 .pc__ph img{width:100%;height:100%;object-fit:contain;transition:transform .7s var(--ease-out)}
 .pc:hover .pc__ph img,.pc:focus-visible .pc__ph img{transform:scale(1.05)}
-.pc__no{position:absolute;left:12px;top:12px;font:400 12px/1 var(--mono);color:var(--soft)}
 .pc__n{font:800 clamp(1.3rem,2.4vw,2.2rem)/.95 var(--sans);letter-spacing:-.045em;text-transform:uppercase}
-.pc__m{font:400 12px/1.3 var(--mono);color:var(--soft)}
-.pc__v{font:500 13px/1 var(--sans);text-decoration:underline;text-underline-offset:3px}
 .pc.is-hit .pc__ph{outline:1px solid var(--bone);outline-offset:-1px}
-@media (max-width:760px){.pcs__grid{grid-template-columns:1fr 1fr}.pcs__grid li:first-child{grid-column:span 2}}
-
-/* phone: a bar at the bottom instead of the menu */
-.bar{display:none}
 @media (max-width:760px){
-  .pill__in a.r,.pill__menu{display:none!important}
-  .pill__in{padding:0 18px}
-  main,.h-foot{padding-bottom:96px}
-  .bar{position:fixed;z-index:42;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:62px;display:grid;grid-template-columns:repeat(5,1fr);border-radius:22px;background:rgba(14,14,14,.84);border:1px solid var(--hair);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:6px}
-  .bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:16px;font:700 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.03em;color:var(--soft);text-decoration:none;transition:background .25s,color .25s}
-  .bar a i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:0}
-  .bar a[aria-current="page"]{color:var(--ink);background:var(--bone)}
-  .bar a[aria-current="page"] i{opacity:1}
+  .pcs__grid{grid-template-columns:1fr 1fr;gap:10px}
+  .pcs__grid li:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}
+  .pc{gap:10px}.pc__n{font-size:1.05rem}
 }
+
+/* the top menu stays, on the phone too, and also over an open piece */
+html body header.nav.pill{z-index:1100}
+.fbb-dt{padding-top:var(--nav)}
+.fbb-dt__brand{display:none}
+.fbb-dt__close{top:calc(var(--nav) + 6px)}
+.gal-n{top:calc(var(--nav) + 14px);left:20px}
+@media (max-width:760px){
+  :root{--nav:76px}
+  html body header.nav.pill{top:max(10px,env(safe-area-inset-top))}
+  .pill__in,.nav.pill.is-open .pill__in{height:50px;gap:0;padding:0 6px 0 14px;max-width:calc(100vw - 24px);flex-wrap:nowrap;border-radius:999px}
+  .pill__brand span:not([data-mono]){display:none}
+  .pill__brand{margin-right:6px}
+  .pill__in a.r{display:inline-flex!important;padding:0 7px;font-size:11.5px;letter-spacing:0;border-bottom-width:2px}
+  .pill__in a.r:last-of-type,.pill__menu{display:none!important}
+  .fbb-dt__media{padding-top:56px}
+  .snd{top:calc(max(10px,env(safe-area-inset-top)) + 58px)!important;left:12px;width:38px!important;min-height:38px;height:38px}
+  body[data-page]:not([data-page="home"]) main{padding-top:calc(var(--nav) + 36px)}
+}
+@media (max-width:360px){.pill__in a.r{padding:0 5px;font-size:10.5px}}
 
 /* the draft-only switch to compare the five transitions */
 .tpick{position:fixed;z-index:43;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;padding:5px 5px 5px 14px;border-radius:999px;background:rgba(5,5,5,.8);border:1px solid var(--hair);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:600 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em}
 .tpick span{color:var(--soft);margin-right:6px}
 .tpick button{width:34px;height:34px;border-radius:50%;font:700 13px/1 var(--sans)}
 .tpick button[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
-@media (max-width:760px){.tpick{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 72px);right:12px}}
-body:not(.is-live) .bar,body:not(.is-live) .tpick{opacity:0}
-.bar,.tpick{transition:opacity 1.2s ease .4s}
+@media (max-width:760px){.tpick{right:12px;bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 58px);padding:3px 3px 3px 10px}.tpick span{font-size:10px;margin-right:2px}.tpick button{width:30px;height:30px;font-size:12px}}
+body:not(.is-live) .tpick{opacity:0}
+.tpick{transition:opacity 1.2s ease .4s}
 
 /* the transition layer */
 .tx{position:fixed;inset:0;z-index:90;pointer-events:all;overflow:hidden}
@@ -5595,17 +5603,16 @@ three/build/three.module.js:
   P.forEach(function (p, i) {
     var li = document.createElement('li');
     li.innerHTML = '<button type="button" class="pc" data-id="' + p.id + '" aria-label="View all photos of ' + p.title + '">' +
-      '<span class="pc__ph"><span class="pc__no">0' + (i + 1) + '</span><img src="' + FBB.img(p.cut) + '" alt="" decoding="async"></span>' +
-      '<span class="pc__n">' + p.short + '</span><span class="pc__m">' + (p.material || 'SZN I') + '</span><span class="pc__v">View all photos</span></button>';
+      '<span class="pc__ph"><img src="' + FBB.img(p.cut) + '" alt="" decoding="async"></span>' +
+      '<span class="pc__n">' + p.short + '</span></button>';
     grid.appendChild(li);
   });
   grid.addEventListener('click', function (e) { var b = e.target.closest('.pc'); if (b) FBBH.open(b.dataset.id, b); });
 
-  /* bar for the phone + the transition switch */
-  var bar = document.createElement('nav');
-  bar.className = 'bar'; bar.id = 'bar'; bar.setAttribute('aria-label', 'Pages');
-  bar.innerHTML = ORDER.map(function (k) { return '<a href="#' + k + '" data-r="' + k + '"><i></i>' + (k === 'lookbook' ? 'Look' : NAMES[k]) + '</a>'; }).join('');
-  document.body.appendChild(bar);
+  /* the menu stays usable while a piece is open */
+  var navEl = document.getElementById('nav');
+  new MutationObserver(function () { if (document.querySelector('.fbb-dt') && navEl.hasAttribute('inert')) navEl.removeAttribute('inert'); })
+    .observe(document.body, { childList: true });
 
   var TIPS = ['', 'The piece flies along', 'Black curtain + logo', 'Steel shutter', 'Zoom into a photo', 'Text curtain'];
   var t = parseInt(new URLSearchParams(location.search).get('t'), 10);
@@ -5628,7 +5635,7 @@ three/build/three.module.js:
     ORDER.forEach(function (k) { pages[k].hidden = k !== name; });
     document.body.dataset.page = name;
     window.scrollTo(0, 0);
-    document.querySelectorAll('.nav__links a[data-r], .bar a').forEach(function (a) {
+    document.querySelectorAll('.nav__links a[data-r]').forEach(function (a) {
       if (a.dataset.r === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     document.title = 'FBB SZN I – ' + NAMES[name];
@@ -5722,7 +5729,8 @@ three/build/three.module.js:
   };
 
   function go(name, from, piece, fromHistory) {
-    if (!pages[name] || busy || document.querySelector('.fbb-dt')) return;
+    if (!pages[name] || busy) return;
+    if (document.querySelector('.fbb-dt')) { FBB.closeDetail(true); }
     if (name === cur) { if (piece) settle(name, piece); else window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (!fromHistory) history.pushState({ p: name }, '', '#' + name);
     var swap = function () { show(name); };
@@ -5748,7 +5756,7 @@ three/build/three.module.js:
   show(pages[first] ? first : 'home');
   history.replaceState({ p: cur }, '', location.pathname + location.search + '#' + cur);
 
-  window.FBBPages = { toPiece: function (id, from) { go('pieces', from, id); }, go: go, bar: bar, pick: pick };
+  window.FBBPages = { toPiece: function (id, from) { go('pieces', from, id); }, go: go, pick: pick };
 })();
 
 </script>
@@ -5801,7 +5809,8 @@ three/build/three.module.js:
     var n = document.createElement('p'); n.className = 'gal-n'; n.setAttribute('aria-hidden', 'true');
     media.appendChild(prev); media.appendChild(next); media.appendChild(strip); root.appendChild(n);
     function cur() { var b = tabs.querySelectorAll('button'); for (var i = 0; i < b.length; i++) if (b[i].getAttribute('aria-pressed') === 'true') return i; return 0; }
-    function go(d) { var b = tabs.querySelectorAll('button'); if (!b.length) return; b[(cur() + d + b.length) % b.length].click(); }
+    function pick(k) { var b = tabs.querySelectorAll('button')[k]; if (!b) return; var st = root.scrollTop; b.click(); root.scrollTop = st; if (root.contains(document.activeElement) && tabs.contains(document.activeElement)) { try { (strip.children[k] || media).focus({ preventScroll: true }); } catch (_) {} root.scrollTop = st; } }
+    function go(d) { var n = tabs.querySelectorAll('button').length; if (!n) return; pick((cur() + d + n) % n); }
     prev.addEventListener('click', function () { go(-1); });
     next.addEventListener('click', function () { go(1); });
     var key = '';
@@ -5815,11 +5824,11 @@ three/build/three.module.js:
           if (v.kind === 'cut') t.setAttribute('data-cut', '');
           t.setAttribute('aria-label', v.label + ' (' + (k + 1) + ' of ' + p.views.length + ')');
           t.innerHTML = '<img src="' + FBB.img(v.name) + '" alt="" loading="lazy" decoding="async">';
-          t.addEventListener('click', function () { var b = tabs.querySelectorAll('button')[k]; if (b) b.click(); });
+          t.addEventListener('click', function () { pick(k); });
           strip.appendChild(t);
         });
       }
-      Array.prototype.forEach.call(strip.children, function (t, k) { if (k === i) { t.setAttribute('aria-current', 'true'); t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else t.removeAttribute('aria-current'); });
+      Array.prototype.forEach.call(strip.children, function (t, k) { if (k === i) { t.setAttribute('aria-current', 'true'); if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' }); } else t.removeAttribute('aria-current'); });
       n.textContent = (i + 1) + ' / ' + p.views.length;
     }
     sync();
