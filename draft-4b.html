@@ -384,20 +384,8 @@ html body .pill__in .snd span{position:absolute;width:1px;height:1px;overflow:hi
 html body .pill__in .snd i{height:11px}
 .pill__in .snd:not([aria-pressed="true"]) i b{height:3px!important}
 
-/* the menu takes the colour of the page you are on: bone, wine, steel, concrete, ink */
-html body .pill__in{--pbg:var(--bone);--pfg:var(--ink);background:var(--pbg);color:var(--pfg);transition:background-color .7s var(--ease-out),color .7s var(--ease-out),box-shadow .7s}
-html body .pill__in a.r,html body .pill__in a.r:hover,html body .pill__in a.pill__brand,html body .pill__in a.pill__brand:hover{color:var(--pfg)}
-html body .pill__in a.r[aria-current="page"]{border-color:var(--pfg)}
-body[data-page="pieces"] .pill__in{--pbg:#8a1f2b;--pfg:#f1ece4}
-body[data-page="lookbook"] .pill__in{--pbg:#a7adb3;--pfg:#050505;background-image:linear-gradient(100deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.45) 42%,rgba(255,255,255,0) 60%);background-size:220% 100%;animation:sheen 7s linear infinite}
-body[data-page="story"] .pill__in{--pbg:#c9c9c4;--pfg:#141414;background-image:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.4px),radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.4px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
-body[data-page="join"] .pill__in{--pbg:#050505;--pfg:var(--bone);box-shadow:inset 0 0 0 1px rgba(232,229,222,.55)}
-@keyframes sheen{from{background-position:120% 0}to{background-position:-120% 0}}
-@media (prefers-reduced-motion:reduce){body[data-page="lookbook"] .pill__in{animation:none}}
 /* phone: the logo is the way home, so the menu keeps room for the sound */
 @media (max-width:760px){html body .pill__in a.r[data-r="home"]{display:none!important}html body .pill__in a.r{padding:0 8px;font-size:12px}.pill__brand{min-width:44px;justify-content:center}}
-/* a piece's own page wears the pieces colour */
-body:has(.fbb-dt) .pill__in{--pbg:#8a1f2b;--pfg:#f1ece4;background-image:none;animation:none;box-shadow:none}
 @media (max-width:760px){html body header.nav.pill .pill__in{gap:0;padding:0 4px 0 8px}html body .pill__in a.r{padding:0 6px}html body .pill__in .snd{width:28px;margin-left:0}}
 @media (max-width:360px){html body .pill__in a.r{padding:0 4px;font-size:11px}}
 
