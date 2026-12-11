@@ -5571,9 +5571,13 @@ three/build/three.module.js:
   btn.innerHTML = '<i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span>';
   document.body.appendChild(btn);
   var fadeT = 0, wanted = false;
+  /* iPhones ignore volume changes from a page, so a fade there never ends: stop and start directly instead */
+  var canVol = (function () { try { au.volume = .5; var ok = Math.abs(au.volume - .5) < .01; au.volume = 0; return ok; } catch (_) { return false; } })();
   function fade(to, done) {
     clearInterval(fadeT);
+    var n = 0;
     fadeT = setInterval(function () {
+      if (++n > 30) { clearInterval(fadeT); try { au.volume = to; } catch (_) {} if (done) done(); return; }
       var v = au.volume + (to > au.volume ? .05 : -.08);
       if ((to > au.volume && v >= to) || (to <= au.volume && v <= to)) { au.volume = to; clearInterval(fadeT); if (done) done(); }
       else au.volume = Math.max(0, Math.min(1, v));
@@ -5583,8 +5587,9 @@ three/build/three.module.js:
     wanted = on;
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     btn.querySelector('span').textContent = on ? 'Sound on' : 'Sound off';
-    if (on) { var p = au.play(); if (p && p.catch) p.catch(function () { set(false); }); fade(.7); }
-    else fade(0, function () { au.pause(); });
+    if (on) { if (!canVol) { try { au.volume = 1; } catch (_) {} } var p = au.play(); if (p && p.catch) p.catch(function () { set(false); }); if (canVol) fade(.7); }
+    else if (canVol) fade(0, function () { if (!wanted) au.pause(); });
+    else { clearInterval(fadeT); au.pause(); }
   }
   btn.addEventListener('click', function () { set(!wanted); });
   var enter = document.getElementById('enter');
@@ -5605,7 +5610,8 @@ three/build/three.module.js:
     var n = document.createElement('p'); n.className = 'gal-n'; n.setAttribute('aria-hidden', 'true');
     media.appendChild(prev); media.appendChild(next); media.appendChild(strip); root.appendChild(n);
     function cur() { var b = tabs.querySelectorAll('button'); for (var i = 0; i < b.length; i++) if (b[i].getAttribute('aria-pressed') === 'true') return i; return 0; }
-    function go(d) { var b = tabs.querySelectorAll('button'); if (!b.length) return; b[(cur() + d + b.length) % b.length].click(); }
+    function pick(k) { var b = tabs.querySelectorAll('button')[k]; if (!b) return; var st = root.scrollTop; b.click(); root.scrollTop = st; if (root.contains(document.activeElement) && tabs.contains(document.activeElement)) { try { (strip.children[k] || media).focus({ preventScroll: true }); } catch (_) {} root.scrollTop = st; } }
+    function go(d) { var n = tabs.querySelectorAll('button').length; if (!n) return; pick((cur() + d + n) % n); }
     prev.addEventListener('click', function () { go(-1); });
     next.addEventListener('click', function () { go(1); });
     var key = '';
@@ -5619,11 +5625,11 @@ three/build/three.module.js:
           if (v.kind === 'cut') t.setAttribute('data-cut', '');
           t.setAttribute('aria-label', v.label + ' (' + (k + 1) + ' of ' + p.views.length + ')');
           t.innerHTML = '<img src="' + FBB.img(v.name) + '" alt="" loading="lazy" decoding="async">';
-          t.addEventListener('click', function () { var b = tabs.querySelectorAll('button')[k]; if (b) b.click(); });
+          t.addEventListener('click', function () { pick(k); });
           strip.appendChild(t);
         });
       }
-      Array.prototype.forEach.call(strip.children, function (t, k) { if (k === i) { t.setAttribute('aria-current', 'true'); t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else t.removeAttribute('aria-current'); });
+      Array.prototype.forEach.call(strip.children, function (t, k) { if (k === i) { t.setAttribute('aria-current', 'true'); if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' }); } else t.removeAttribute('aria-current'); });
       n.textContent = (i + 1) + ' / ' + p.views.length;
     }
     sync();
