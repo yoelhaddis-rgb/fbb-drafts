@@ -5604,6 +5604,7 @@ three/build/three.module.js:
     var SZ = { jersey: [['XS', 5], ['S', 15], ['M', 30], ['L', 30], ['XL', 15], ['XXL', 5]], jacket: OUT, pants: OUT, blacktee: [['S'], ['M'], ['L'], ['XL']], whitetee: [['S'], ['M'], ['L'], ['XL']] };
     var CARE = 'Cool machine wash. Wash inside out. Do not bleach. Iron on reverse. Do not tumble dry.';
     var TODO = '<span class="x-todo">Client to supply</span>';
+    var PRICE = { jersey: 95, jacket: 145, pants: 120, blacktee: 75, whitetee: 75 };
     function fill(root) {
       var t = root.querySelector('.fbb-dt__title'); if (!t) return;
       var p = FBB.PRODUCTS.filter(function (x) { return x.title === t.textContent; })[0]; if (!p) return;
@@ -5616,7 +5617,7 @@ three/build/three.module.js:
         '<div class="fbb-dt__row"><span>Care</span><b>' + CARE + '</b></div>' +
         '<div class="fbb-dt__row"><span>Size guide</span><b>' + TODO + '</b></div>' +
         (p.material ? '' : '<div class="fbb-dt__row"><span>Material</span><b>' + TODO + '</b></div>');
-      root.querySelector('.fbb-dt__row b').innerHTML = 'Price TBA ' + TODO;
+      root.querySelector('.fbb-dt__row b').textContent = PRICE[p.id] ? '€' + PRICE[p.id] : 'Price TBA';
     }
     new MutationObserver(function (ms) {
       ms.forEach(function (m) {
